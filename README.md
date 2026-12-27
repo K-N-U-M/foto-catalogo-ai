@@ -1,5 +1,11 @@
 # FotoCatálogo IA
 
+> **Pruébala ahora sin instalar nada (GitHub Pages):** https://k-n-u-m.github.io/foto-catalogo-ai/
+>
+> La edición web (`docs/`) se ejecuta 100% en tu navegador (incluye galería de prueba instantánea, acceso a carpetas reales en Chrome/Edge, ambas arquitecturas A/B con WebGPU/WASM y llamadas directas a Gemini, OpenRouter y Groq).
+>
+> **Diferencias respecto a la edición local de Windows:** la versión web no envía borrados a la papelera del sistema (mueve a `.papelera_fotocatalogo`), no soporta Cloudflare Workers AI por bloqueo CORS del navegador y almacena las claves únicamente en `localStorage`. Para miles de fotos, papelera real, cifrado en disco y soporte completo de DirectML/Cloudflare, usa el instalador local de Windows descrito abajo.
+
 Aplicación web local para **Windows** (compatible con Linux/macOS) diseñada para analizar, catalogar, deduplicar, buscar por contenido y reorganizar miles de fotografías en disco utilizando **IA gratuita**.
 
 Incluye **dos arquitecturas seleccionables y comparables** en tu propio hardware:

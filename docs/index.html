@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FotoCatálogo IA · Web (Sin instalación)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">◈</div>
+        <div>
+          <div class="brand-title">FotoCatálogo IA · Web</div>
+          <div class="brand-sub">100% en tu navegador · Doble arquitectura IA gratuita</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button id="btn-open-local-folder" class="btn btn-primary btn-sm">
+          Abrir carpeta local
+        </button>
+        <button id="btn-load-demo" class="btn btn-secondary btn-sm">
+          Cargar galería de prueba
+        </button>
+        <input id="fallback-dir-input" type="file" webkitdirectory directory multiple accept="image/*" class="hidden" />
+      </div>
+
+      <div class="topbar-right">
+        <span id="active-mode-pill" class="mode-pill demo">Modo: Inicio</span>
+        <div class="arch-switch" title="Arquitectura activa">
+          <button class="arch-pill active" data-arch="lightweight" id="pill-lightweight">
+            A · Ultraligera
+          </button>
+          <button class="arch-pill" data-arch="hybrid" id="pill-hybrid">
+            B · Híbrida CLIP
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="compat-banner" class="compat-banner hidden">
+      <span id="compat-banner-text"></span>
+      <button id="compat-banner-close" class="btn btn-ghost btn-xs">Cerrar</button>
+    </div>
+
+    <div id="job-banner" class="job-banner hidden">
+      <div class="job-info">
+        <span id="job-status-dot" class="status-dot running"></span>
+        <strong id="job-title">Tarea</strong>
+        <span id="job-message" class="job-msg">Procesando...</span>
+      </div>
+      <div class="job-progress-wrap">
+        <div class="progress-bar">
+          <div id="job-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="job-percent" class="job-percent">0%</span>
+      </div>
+      <div class="job-actions">
+        <button id="btn-job-pause" class="btn btn-secondary btn-xs">Pausar</button>
+        <button id="btn-job-resume" class="btn btn-primary btn-xs hidden">Reanudar</button>
+        <button id="btn-job-cancel" class="btn btn-danger btn-xs">Cancelar</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="gallery">Galería y Búsqueda</button>
+      <button class="nav-tab" data-tab="duplicates">Duplicados y Similitud</button>
+      <button class="nav-tab" data-tab="organize">Organizar Subcarpetas e Historial</button>
+      <button class="nav-tab" data-tab="benchmark">Comparar Arquitecturas</button>
+      <button class="nav-tab" data-tab="config">Configuración y APIs</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="tab-gallery" class="tab-panel active"></section>
+      <section id="tab-duplicates" class="tab-panel"></section>
+      <section id="tab-organize" class="tab-panel"></section>
+      <section id="tab-benchmark" class="tab-panel"></section>
+      <section id="tab-config" class="tab-panel"></section>
+    </main>
+
+    <div id="bulk-bar" class="bulk-bar hidden">
+      <div class="bulk-count">
+        <strong id="bulk-selected-count">0</strong> seleccionadas
+      </div>
+      <div class="bulk-actions">
+        <button id="bulk-rename-btn" class="btn btn-secondary btn-sm">Renombrar en lote</button>
+        <button id="bulk-organize-btn" class="btn btn-primary btn-sm">Mover / Subcarpetas IA</button>
+        <button id="bulk-delete-btn" class="btn btn-danger btn-sm">Enviar a descarte seguro</button>
+        <button id="bulk-clear-btn" class="btn btn-ghost btn-sm">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
