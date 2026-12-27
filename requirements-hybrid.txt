@@ -1,0 +1,2 @@
+-r requirements-base.txt
+fastembed>=0.5.0

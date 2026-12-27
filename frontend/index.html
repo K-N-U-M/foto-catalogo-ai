@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FotoCatálogo IA — Gestor Local de Fotos</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">◈</div>
+        <div>
+          <div class="brand-title">FotoCatálogo IA</div>
+          <div class="brand-sub">Doble arquitectura local + IA gratuita</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="folder-picker-group">
+          <select id="global-folder-select" class="select-input" title="Carpeta activa">
+            <option value="">Selecciona o añade una carpeta...</option>
+          </select>
+          <button id="btn-open-folder-browser" class="btn btn-secondary btn-sm">
+            Explorar carpeta
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="arch-switch" title="Arquitectura activa">
+          <button class="arch-pill" data-arch="lightweight" id="pill-lightweight">
+            A · Ultraligera
+          </button>
+          <button class="arch-pill" data-arch="hybrid" id="pill-hybrid">
+            B · Híbrida CLIP
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="job-banner" class="job-banner hidden">
+      <div class="job-info">
+        <span id="job-status-dot" class="status-dot"></span>
+        <strong id="job-title">Tarea</strong>
+        <span id="job-message" class="job-msg">Procesando...</span>
+      </div>
+      <div class="job-progress-wrap">
+        <div class="progress-bar">
+          <div id="job-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="job-percent" class="job-percent">0%</span>
+      </div>
+      <div class="job-actions">
+        <button id="btn-job-pause" class="btn btn-secondary btn-xs">Pausar</button>
+        <button id="btn-job-resume" class="btn btn-primary btn-xs hidden">Reanudar</button>
+        <button id="btn-job-cancel" class="btn btn-danger btn-xs">Cancelar</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="gallery">Galería y Búsqueda</button>
+      <button class="nav-tab" data-tab="duplicates">Duplicados y Similitud</button>
+      <button class="nav-tab" data-tab="organize">Organizar Subcarpetas e Historial</button>
+      <button class="nav-tab" data-tab="benchmark">Comparar Arquitecturas</button>
+      <button class="nav-tab" data-tab="config">Configuración y APIs</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="tab-gallery" class="tab-panel active"></section>
+      <section id="tab-duplicates" class="tab-panel"></section>
+      <section id="tab-organize" class="tab-panel"></section>
+      <section id="tab-benchmark" class="tab-panel"></section>
+      <section id="tab-config" class="tab-panel"></section>
+    </main>
+
+    <!-- Floating Bulk Selection Bar -->
+    <div id="bulk-bar" class="bulk-bar hidden">
+      <div class="bulk-count">
+        <strong id="bulk-selected-count">0</strong> seleccionadas
+      </div>
+      <div class="bulk-actions">
+        <button id="bulk-rename-btn" class="btn btn-secondary btn-sm">Renombrar en lote</button>
+        <button id="bulk-move-btn" class="btn btn-secondary btn-sm">Mover a carpeta</button>
+        <button id="bulk-organize-btn" class="btn btn-primary btn-sm">Proponer subcarpetas IA</button>
+        <button id="bulk-delete-btn" class="btn btn-danger btn-sm">Borrar a papelera</button>
+        <button id="bulk-clear-btn" class="btn btn-ghost btn-sm">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

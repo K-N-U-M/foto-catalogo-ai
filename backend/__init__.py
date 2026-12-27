@@ -1,0 +1,1 @@
+"""FotoCatálogo IA backend package."""
